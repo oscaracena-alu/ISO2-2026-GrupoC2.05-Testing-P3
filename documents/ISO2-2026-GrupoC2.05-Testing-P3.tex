@@ -1,0 +1,221 @@
+\documentclass[12pt,a4paper]{article}
+
+% =========================================================================
+% CONFIGURACIÓN DEL PROBLEMA Y GRUPO
+% =========================================================================
+\newcommand{\numProblema}{3}
+\newcommand{\nombreProblema}{Sistema de Recomendaciones de Riego en Invernaderos}
+\newcommand{\codigoGrupo}{Grupo C2.05}
+\newcommand{\nombreDocumento}{ISO2-2026-GrupoC2.05-Testing-P\numProblema.pdf}
+
+% --- Paquetes de configuración regional y tipográfica ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{carlito.sty}{
+    \usepackage{carlito}
+}{
+    \usepackage{lmodern}
+}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% Personalización de términos en español
+\renewcommand{\contentsname}{Índice de Contenidos}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\appendixname}{Anexo}
+
+% --- Geometría de página y maquetación ---
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{enumitem}
+\onehalfspacing
+
+% --- Tablas, matemáticas y gráficos ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{eurosym}
+\usepackage{listings}
+
+% Configuración básica de listings para código / pseudocódigo
+\lstset{
+    basicstyle=\small\ttfamily,
+    keywordstyle=\bfseries\color{blue!70!black},
+    commentstyle=\itshape\color{gray},
+    stringstyle=\color{green!50!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!40},
+    tabsize=2,
+    captionpos=b
+}
+
+% --- Hiperenlaces ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black,
+    pdfauthor={\codigoGrupo},
+    pdftitle={Segundo Ejercicio de Teoría - Problema \numProblema{} (ISO II)}
+}
+
+% --- Encabezados y pies de página ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{Ingeniería del Software II --- Curso 2026/2027}}
+\fancyhead[R]{\small \textit{\codigoGrupo{} --- Problema \numProblema}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+% =========================================================================
+% PORTADA
+% =========================================================================
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    {\Large \textbf{UNIVERSIDAD DE CASTILLA-LA MANCHA}}\\[0.3cm]
+    {\large Escuela Superior de Informática de Ciudad Real}\\[0.2cm]
+    {\large Grado en Ingeniería Informática}\\[2.5cm]
+
+    \rule{\linewidth}{1.2pt}\\[0.5cm]
+    {\LARGE \textbf{SEGUNDO EJERCICIO DE TEORÍA: TESTING}}\\[0.3cm]
+    {\Large \textbf{Problema \numProblema: \nombreProblema}}\\[0.5cm]
+    \rule{\linewidth}{1.2pt}\\[1.5cm]
+
+    {\large \textbf{Asignatura:}} Ingeniería del Software II (Curso 2026/2027)\\[0.3cm]
+    {\large \textbf{Documento:}} \texttt{\nombreDocumento}\\[0.3cm]
+    {\large \textbf{Grupo de Prácticas:}} \texttt{\codigoGrupo}\\[2.0cm]
+
+    \begin{minipage}{0.85\textwidth}
+        \centering
+        \textbf{Equipo de Trabajo (\codigoGrupo):}\\[0.4cm]
+        \begin{tabular}{c}
+            Óscar Aceña Herrera \\
+            Rodrigo Juanes Díaz-Carralero \\
+            Rubén León Castellanos \\
+            Miguel Ángel León Mata \\
+            Gabriel Martín García-Aranda \\
+            Pedro Molero Arenas \\
+            Javier Prieto Jaime \\
+        \end{tabular}
+    \end{minipage}
+
+    \vfill
+    \vspace*{1.0cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+
+% =========================================================================
+% DISTRIBUCIÓN DEL TRABAJO POR PAREJAS
+% =========================================================================
+\section*{Organización y Distribución del Trabajo}
+\addcontentsline{toc}{section}{Organización y Distribución del Trabajo}
+
+\begin{table}[h!]
+    \centering
+    \caption{Reparto de responsabilidades para el Problema \numProblema.}
+    \label{tab:reparto-parejas}
+    \vspace{0.2cm}
+    \begin{tabularx}{\textwidth}{lp{6.0cm}X}
+        \toprule
+        \textbf{Fase / Paso} & \textbf{Descripción de la Tarea} & \textbf{Pareja Responsable} \\
+        \midrule
+        \textbf{Paso 1} & Implementación del programa en Maven (rama \texttt{develop}). & \textit{[Nombre 1 y Nombre 2]} \\
+        \midrule
+        \textbf{Paso 2} & Diseño formal de casos de prueba teóricos y redacción de la memoria. & \textit{[Nombre 3 y Nombre 4]} \\
+        \midrule
+        \textbf{Paso 3} & Implementación de pruebas en JUnit (rama \texttt{hotfix}) y cobertura JaCoCo. & \textit{[Nombre 5, Nombre 6 (y Nombre 7)]} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\newpage
+\tableofcontents
+\newpage
+
+% =========================================================================
+% ENUNCIADO DEL PROBLEMA
+% =========================================================================
+\section{Descripción del Problema}
+\label{sec:descripcion}
+
+\textit{[Incluir aquí la descripción o enunciado del problema correspondiente, sus reglas de negocio y restricciones.]}
+
+% =========================================================================
+% APARTADOS DE LA SECCIÓN ET.02.01
+% =========================================================================
+
+\section{Apartado 1: Pseudocódigo del Método o Métodos Identificados}
+\label{sec:apartado1}
+
+\textit{[Escribir aquí el pseudocódigo correspondiente al método o a los métodos identificados.]}
+
+\begin{lstlisting}[caption={Pseudocódigo del método bajo prueba}, label={lst:pseudocodigo}]
+// TODO: Incluir pseudocódigo
+\end{lstlisting}
+
+\section{Apartado 2: Identificación de las Unidades de Prueba}
+\label{sec:apartado2}
+
+\textit{[Identificar y justificar las unidades de prueba (clases y métodos a probar).]}
+
+\section{Apartado 3: Identificación de Variables}
+\label{sec:apartado3}
+
+\textit{[Identificar las variables que se deben tener en cuenta para probar los métodos de interés incluidos en las unidades de prueba.]}
+
+\section{Apartado 4: Identificación de Valores de Prueba}
+\label{sec:apartado4}
+
+\textit{[Identificar los valores de prueba para cada una de las variables anteriores usando las tres técnicas vistas en teoría: clases de equivalencia, teoría de los valores límites y conjetura de errores, especificando cuál ha sido usada en cada caso.]}
+
+\section{Apartado 5: Número Máximo Posible de Casos de Prueba (Combinatoria)}
+\label{sec:apartado5}
+
+\textit{[Calcular el número máximo posible de casos de prueba que se podrían generar a partir de los valores de prueba.]}
+
+\section{Apartado 6: Conjunto de Casos de Prueba para Cobertura Each-Use}
+\label{sec:apartado6}
+
+\textit{[Definir un conjunto de casos de prueba para cumplir con each use (cada valor al menos una vez).]}
+
+\section{Apartado 7: Conjunto de Casos de Prueba para Cobertura Pairwise (PICT)}
+\label{sec:apartado7}
+
+\textit{[Definir conjuntos de prueba para alcanzar cobertura pairwise usando el algoritmo explicado en clase y comprobar/comparar los resultados con el programa PICT.]}
+
+\section{Apartado 8: Cobertura de Decisiones}
+\label{sec:apartado8}
+
+\textit{[Para los trozos de código que incluyan decisiones, proponer el conjunto de casos de prueba para alcanzar cobertura de decisiones.]}
+
+\section{Apartado 9: Cobertura MC/DC}
+\label{sec:apartado9}
+
+\textit{[Para los trozos de código que incluyan decisiones, proponer el conjunto de casos de prueba para alcanzar cobertura MC/DC.]}
+
+\section{Apartado 10: Comentarios, Cobertura Alcanzada e Influencia de la Implementación}
+\label{sec:apartado10}
+
+\textit{[Comentar los resultados del número de casos de prueba conseguidos en los apartados 4, 5 y 6: ¿qué podría decirse de la cobertura alcanzada? ¿En qué medida la implementación del programa influye en el diseño e implementación de los casos de prueba?]}
+
+\end{document}
