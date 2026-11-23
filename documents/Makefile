@@ -17,4 +17,4 @@ install-deps:
 
 .PHONY: clean
 clean:
-	$(RM) -f $(NAME).pdf *.toc *.out *.aux *.log *.fls *.fdb_latexmk
+	$(RM) -f $(NAME).pdf *.toc *.out *.aux *.log *.fls *.fdb_latexmk *.synctex.gz
