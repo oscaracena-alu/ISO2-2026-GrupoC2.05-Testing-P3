@@ -198,10 +198,48 @@ Además, deben contemplarse los siguientes aspectos de diseño:
 \section{Apartado 1: Pseudocódigo del Método o Métodos Identificados}
 \label{sec:apartado1}
 
-\textit{[Escribir aquí el pseudocódigo correspondiente al método o a los métodos identificados.]}
+La unidad principal de decisión del sistema es el método \texttt{recomendarRiego}, perteneciente a la clase \texttt{RecomendadorRiego} del paquete \texttt{domain}. Recibe la humedad del suelo (\texttt{humedad}), la temperatura ambiente (\texttt{temperatura}), la previsión de lluvia (\texttt{prevision}) y la franja horaria (\texttt{horario}), valida los parámetros de entrada lanzando \texttt{DatosEntradaInvalidoException} si están fuera de rango o son nulos, evalúa las reglas de negocio mediante una estructura condicional encadenada con un único punto de retorno y devuelve un valor de \texttt{Riego}.
 
-\begin{lstlisting}[caption={Pseudocódigo del método bajo prueba}, label={lst:pseudocodigo}]
-// TODO: Incluir pseudocodigo
+\begin{lstlisting}[language=Pascal, caption={Pseudocódigo de \texttt{validarEntradas} y \texttt{recomendarRiego}}, label={lst:pseudocodigo}]
+PROCEDIMIENTO validarEntradas(humedad : ENTERO, temperatura : REAL, prevision : PrevisionLluvia, horario : ENTERO)
+    SI humedad < 0 O humedad > 100 ENTONCES
+        LANZAR DatosEntradaInvalidoException("La humedad debe estar entre 0 y 100.")
+    FIN SI
+
+    SI temperatura ES NaN O temperatura ES INFINITO O temperatura < -50.0 O temperatura > 70.0 ENTONCES
+        LANZAR DatosEntradaInvalidoException("La temperatura está fuera de un rango válido.")
+    FIN SI
+
+    SI prevision = NULO ENTONCES
+        LANZAR DatosEntradaInvalidoException("La previsión de lluvia no puede ser nula.")
+    FIN SI
+
+    SI horario < 0 O horario > 23 ENTONCES
+        LANZAR DatosEntradaInvalidoException("El horario debe estar entre 0 y 23.")
+    FIN SI
+FIN PROCEDIMIENTO
+
+FUNCION recomendarRiego(humedad : ENTERO, temperatura : REAL, prevision : PrevisionLluvia, horario : ENTERO) : Riego
+    LLAMAR validarEntradas(humedad, temperatura, prevision, horario)
+
+    recomendacion <- NO_REGAR
+
+    SI humedad < 20 Y temperatura > 25 Y prevision = NO_HAY_LLUVIA ENTONCES
+        recomendacion <- RIEGO_INTENSO
+    SINO SI humedad >= 20 Y humedad <= 40 Y temperatura > 25 Y prevision = NO_HAY_LLUVIA ENTONCES
+        recomendacion <- RIEGO_LIGERO
+    SINO SI humedad < 40 Y prevision = LLUVIA_INMINENTE ENTONCES
+        recomendacion <- NO_REGAR
+    SINO SI humedad > 60 Y temperatura < 5 ENTONCES
+        recomendacion <- DRENAJE_DE_EMERGENCIA
+    SINO SI horario >= 12 Y horario <= 16 Y humedad < 10 ENTONCES
+        recomendacion <- RIEGO_CRITICO
+    SINO SI horario >= 12 Y horario <= 16 ENTONCES
+        recomendacion <- CUALQUIER_RIEGO
+    FIN SI
+
+    DEVOLVER recomendacion
+FIN FUNCION
 \end{lstlisting}
 
 \section{Apartado 2: Identificación de las Unidades de Prueba}
