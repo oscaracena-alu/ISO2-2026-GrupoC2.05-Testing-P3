@@ -213,15 +213,12 @@ Además, deben contemplarse los siguientes aspectos de diseño:
 \section{Apartado 1: Pseudocódigo del Método o Métodos Identificados}
 \label{sec:apartado1}
 
-\textit{[Escribir aquí el pseudocódigo correspondiente al método o a los métodos identificados.]}
+La unidad principal de decisión del sistema es el método \texttt{recomendarRiego}, perteneciente a la clase \texttt{RecomendadorRiego} del paquete \texttt{domain}. Recibe la humedad del suelo (\texttt{humedad}), la temperatura ambiente (\texttt{temperatura}), la previsión de lluvia (\texttt{prevision}) y la franja horaria (\texttt{horario}), valida los parámetros de entrada lanzando \texttt{DatosEntradaInvalidoException} si están fuera de rango o son nulos, evalúa las reglas de negocio mediante una estructura condicional encadenada con un único punto de retorno y devuelve un valor de \texttt{Riego}.
 
-<<<<<<< Updated upstream
-\begin{lstlisting}[caption={Pseudocódigo del método bajo prueba}, label={lst:pseudocodigo}]
-// TODO: Incluir pseudocodigo
-=======
+\newpage
 \begin{lstlisting}[language=Pseudocodigo, basicstyle=\footnotesize\ttfamily, caption={Pseudocódigo de \texttt{validarEntradas} y \texttt{recomendarRiego}}, label={lst:pseudocodigo}]
 PROCEDIMIENTO validarEntradas(humedad : ENTERO, temperatura : REAL,
-                              prevision : PrevisionLluvia, horario : ENTERO)
+    prevision : PrevisionLluvia, horario : ENTERO)
   SI humedad < 0 O humedad > 100 ENTONCES
     LANZAR DatosEntradaInvalidoException("Humedad fuera de [0, 100].")
   FIN SI
@@ -238,7 +235,7 @@ PROCEDIMIENTO validarEntradas(humedad : ENTERO, temperatura : REAL,
 FIN PROCEDIMIENTO
 
 FUNCION recomendarRiego(humedad : ENTERO, temperatura : REAL,
-                        prevision : PrevisionLluvia, horario : ENTERO) : Riego
+    prevision : PrevisionLluvia, horario : ENTERO) : Riego
   LLAMAR validarEntradas(humedad, temperatura, prevision, horario)
   recomendacion <- NO_REGAR
 
@@ -259,7 +256,6 @@ FUNCION recomendarRiego(humedad : ENTERO, temperatura : REAL,
 
   DEVOLVER recomendacion
 FIN FUNCION
->>>>>>> Stashed changes
 \end{lstlisting}
 
 \section{Apartado 2: Identificación de las Unidades de Prueba}
