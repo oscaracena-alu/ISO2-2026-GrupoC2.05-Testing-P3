@@ -9,7 +9,7 @@ Repositorio correspondiente al **Problema 3** de la asignatura **Ingeniería del
 El objetivo es implementar y validar mediante pruebas sistemáticas una aplicación de domótica agrícola que genere recomendaciones inteligentes sobre el ciclo de riego para invernaderos, en función de parámetros ambientales y temporales.
 
 ### 🌿 Parámetros de Entrada y Reglas de Negocio
-- **Variables de entrada:** Humedad del suelo (%), temperatura ambiente (ºC), previsión meteorológica de lluvia (booleano / inminente / 24h) y franja horaria del día (HH:mm).
+- **Variables de entrada:** Humedad del suelo (`int`, 0–100%), temperatura ambiente (`float`, -50.0 a 70.0 ºC), previsión meteorológica de lluvia (`PrevisionLluvia`: `NO_HAY_LLUVIA`, `PROXIMAS_24_HORAS`, `LLUVIA_INMINENTE`) y franja horaria del día (`int`, 0–23 h).
 - **Reglas de activación de riego:**
   - **Riego Intenso:** Humedad $< 20\%$, temperatura $> 25$ ºC y sin previsión de lluvia en las próximas 24 horas.
   - **Riego Ligero:** Humedad entre $20\%$ y $40\%$, temperatura $> 25$ ºC y sin previsión de lluvia.
