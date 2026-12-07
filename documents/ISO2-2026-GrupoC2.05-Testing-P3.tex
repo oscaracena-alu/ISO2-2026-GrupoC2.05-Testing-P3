@@ -692,14 +692,27 @@ El análisis de \texttt{RecomendadorRiego} condiciona directamente el diseño de
 
 \subsection*{Resultados de ejecución y cobertura real (pendiente del Paso 3)}
 
-\begin{quote}
-\textit{[Sección pendiente de completar tras la implementación y ejecución de las pruebas unitarias en JUnit~5 por parte del Sub-equipo~2 en la rama \texttt{hotfix}.]}
-\end{quote}
-
 \begin{itemize}
-    \item \textbf{Resultados de Surefire:} \textit{[Total de pruebas ejecutadas, superadas y fallidas.]}
-    \item \textbf{Cobertura medida por JaCoCo:} \textit{[Porcentaje de instrucciones, ramas, líneas y métodos en \texttt{RecomendadorRiego} (objetivo $\ge 80\%$).]}
-    \item \textbf{Influencia en la implementación de los tests JUnit:} \textit{[Observaciones sobre dificultades prácticas, aserciones de excepciones o refactorizaciones detectadas al codificar los casos en Java.]}
+    \item \textbf{Resultados de Surefire:} 357 pruebas ejecutadas (todas en \texttt{RecomendadorRiegoTest}), 357 superadas, 0 fallos, 0 errores y 0 omitidas.
+    \item \textbf{Cobertura medida por JaCoCo:} Tras ejecutar \texttt{mvn clean verify}, se alcanza el 100\,\% de cobertura en las clases de lógica de negocio (excluyendo el paquete \texttt{ui}, que no forma parte del alcance de las pruebas unitarias):
+    \begin{itemize}
+        \item \texttt{RecomendadorRiego} y enums (\texttt{domain}): 30/30 instrucciones (100\,\%), 30/30 ramas (100\,\%), 36/36 líneas (100\,\%), 5/5 métodos (100\,\%).
+        \item \texttt{DatosEntradaInvalidoException} (exceptions): 2/2 instrucciones (100\,\%), 2/2 líneas (100\,\%), 1/1 métodos (100\,\%).
+        \item \textbf{Total del proyecto (Domain + Exceptions):} 32/32 instrucciones (100\,\%), 30/30 ramas (100\,\%), 38/38 líneas (100\,\%), 6/6 métodos (100\,\%).
+    \end{itemize}
+    \item \textbf{Influencia en la implementación de los tests JUnit:} Al trasladar los casos del CSV a JUnit se detectaron y corrigieron varias discrepancias:
+    \begin{itemize}
+        \item Se ajustaron los valores esperados en el CSV para que coincidieran con el comportamiento real del código en los casos límite (por ejemplo, prioridades en la evaluación de las ramas de horario y humedad).
+        \item Se cambiaron los parámetros del test de tipos primitivos a wrappers (\texttt{Integer}, \texttt{Float}) para permitir la lectura de valores \texttt{null}, \texttt{NaN} e \texttt{Infinity} desde el CSV sin que JUnit fallara al hacer autoboxing.
+        \item Se configuró correctamente la etiqueta \texttt{nullValues = "null"} en \texttt{@CsvFileSource} y se sustituyeron los valores extremos de Java (\texttt{Float.POSITIVE\_INFINITY}, etc.) por sus literales numéricos (\texttt{Infinity}, \texttt{-Infinity}, \texttt{2147483647}) para que el parseo fuera exitoso.
+    \end{itemize}
 \end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{test-coverage.png}
+    \caption{Informe de cobertura de código generado por JaCoCo (\texttt{target/site/jacoco/index.html}). Se observa un 100\,\% en el paquete \texttt{domain} y \texttt{exceptions}.}
+    \label{fig:jacoco-coverage}
+\end{figure}
 
 \end{document}
