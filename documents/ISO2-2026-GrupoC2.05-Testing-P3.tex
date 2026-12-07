@@ -1,0 +1,718 @@
+\documentclass[12pt,a4paper]{article}
+
+% =========================================================================
+% CONFIGURACIÓN DEL PROBLEMA Y GRUPO
+% =========================================================================
+\newcommand{\numProblema}{3}
+\newcommand{\nombreProblema}{Sistema de Recomendaciones de Riego en Invernaderos}
+\newcommand{\codigoGrupo}{Grupo C2.05}
+\newcommand{\nombreDocumento}{ISO2-2026-GrupoC2.05-Testing-P\numProblema.pdf}
+
+% --- Paquetes de configuración regional y tipográfica ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{carlito.sty}{
+    \usepackage{carlito}
+}{
+    \usepackage{lmodern}
+}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% Personalización de términos en español
+\renewcommand{\contentsname}{Índice de Contenidos}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\appendixname}{Anexo}
+
+% --- Geometría de página y maquetación ---
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{enumitem}
+\onehalfspacing
+
+% --- Tablas, matemáticas y gráficos ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{eurosym}
+\usepackage{listings}
+
+% Configuración básica de listings para código / pseudocódigo con soporte UTF-8
+\lstset{
+    inputencoding=utf8,
+    extendedchars=true,
+    literate=
+        {á}{{\'a}}1
+        {é}{{\'e}}1
+        {í}{{\'i}}1
+        {ó}{{\'o}}1
+        {ú}{{\'u}}1
+        {Á}{{\'A}}1
+        {É}{{\'E}}1
+        {Í}{{\'I}}1
+        {Ó}{{\'O}}1
+        {Ú}{{\'U}}1
+        {ñ}{{\~n}}1
+        {Ñ}{{\~N}}1
+        {¿}{{?`}}1
+        {¡}{{!`}}1,
+    basicstyle=\small\ttfamily,
+    keywordstyle=\bfseries\color{blue!70!black},
+    commentstyle=\itshape\color{gray},
+    stringstyle=\color{green!50!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!40},
+    tabsize=2,
+    captionpos=b,
+    backgroundcolor=\color{gray!4}
+}
+
+% Definición de lenguaje para pseudocódigo en español
+\lstdefinelanguage{Pseudocodigo}{
+    morekeywords=[1]{PROCEDIMIENTO,FUNCION,SI,ENTONCES,SINO,FIN,LANZAR,LLAMAR,DEVOLVER,Y,O,ES},
+    morekeywords=[2]{ENTERO,REAL,PrevisionLluvia,Riego,DatosEntradaInvalidoException,NULO,INFINITO,NaN},
+    morekeywords=[3]{NO_REGAR,RIEGO_INTENSO,RIEGO_LIGERO,DRENAJE_DE_EMERGENCIA,RIEGO_CRITICO,CUALQUIER_RIEGO,NO_HAY_LLUVIA,LLUVIA_INMINENTE,PROXIMAS_24_HORAS},
+    keywordstyle=[1]\bfseries\color{blue!70!black},
+    keywordstyle=[2]\bfseries\color{teal!60!black},
+    keywordstyle=[3]\color{purple!70!black},
+    sensitive=true,
+    morecomment=[l]{//},
+    morestring=[b]"
+}
+
+% --- Hiperenlaces ---
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    urlcolor=blue!70!black,
+    pdfauthor={\codigoGrupo},
+    pdftitle={Segundo Ejercicio de Teoría - Problema \numProblema{} (ISO II)}
+}
+
+% --- Encabezados y pies de página ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \textit{Ingeniería del Software II --- Curso 2026/2027}}
+\fancyhead[R]{\small \textit{\codigoGrupo{} --- Problema \numProblema}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\setcounter{secnumdepth}{0}
+
+% =========================================================================
+% PORTADA
+% =========================================================================
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+
+    {\Large \textbf{UNIVERSIDAD DE CASTILLA-LA MANCHA}}\\[0.3cm]
+    {\large Escuela Superior de Informática de Ciudad Real}\\[0.2cm]
+    {\large Grado en Ingeniería Informática}\\[2.5cm]
+
+    \rule{\linewidth}{1.2pt}\\[0.5cm]
+    {\LARGE \textbf{SEGUNDO EJERCICIO DE TEORÍA: TESTING}}\\[0.3cm]
+    {\Large \textbf{Problema \numProblema: \nombreProblema}}\\[0.5cm]
+    \rule{\linewidth}{1.2pt}\\[1.5cm]
+
+    {\large \textbf{Asignatura:}} Ingeniería del Software II (Curso 2026/2027)\\[0.3cm]
+    {\large \textbf{Documento:}} \texttt{\nombreDocumento}\\[0.3cm]
+    {\large \textbf{Grupo de Prácticas:}} \texttt{\codigoGrupo}\\[2.0cm]
+
+    \begin{minipage}{0.85\textwidth}
+        \centering
+        \textbf{Equipo de Trabajo (\codigoGrupo):}\\[0.4cm]
+        \begin{tabular}{c}
+            Óscar Aceña Herrera \\
+            Rodrigo Juanes Díaz-Carralero \\
+            Rubén León Castellanos \\
+            Miguel Ángel León Mata \\
+            Gabriel Martín García-Aranda \\
+            Pedro Molero Arenas \\
+            Javier Prieto Jaime \\
+        \end{tabular}
+    \end{minipage}
+
+    \vfill
+    \vspace*{1.0cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+
+% =========================================================================
+% DISTRIBUCIÓN DEL TRABAJO POR PAREJAS
+% =========================================================================
+\section*{Organización y Distribución del Trabajo}
+\addcontentsline{toc}{section}{Organización y Distribución del Trabajo}
+
+\begin{table}[h!]
+    \centering
+    \caption{Reparto de responsabilidades para el Problema \numProblema.}
+    \label{tab:reparto-parejas}
+    \vspace{0.2cm}
+    \begin{tabularx}{\textwidth}{lp{6.0cm}X}
+        \toprule
+        \textbf{Fase / Paso} & \textbf{Descripción de la Tarea} & \textbf{Responsables} \\
+        \midrule
+        \textbf{Paso 1} & Implementación del programa en Maven (rama \texttt{develop}). & \textbf{Sub-equipo 3:} Pedro Molero Arenas, Rubén León Castellanos y Javier Prieto Jaime \\
+        \midrule
+        \textbf{Paso 2} & Diseño formal de casos de prueba teóricos y redacción de la memoria. & \textbf{Sub-equipo 1:} Óscar Aceña Herrera y Rodrigo Juanes Díaz-Carralero \\
+        \midrule
+        \textbf{Paso 3} & Implementación de pruebas en JUnit (rama \texttt{hotfix}) y cobertura JaCoCo. & \textbf{Sub-equipo 2:} Gabriel Martín García-Aranda y Miguel Ángel León Mata \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\newpage
+\tableofcontents
+\newpage
+
+% =========================================================================
+% ENUNCIADO DEL PROBLEMA
+% =========================================================================
+\section{Descripción del Problema (ET.02.04 Tercer Problema)}
+\label{sec:descripcion}
+
+Una empresa de domótica agrícola requiere el desarrollo de una aplicación que genere recomendaciones sobre el ciclo de riego para invernaderos, en función de la humedad del suelo, la temperatura ambiente, la previsión meteorológica de lluvia y la franja horaria. Para ello, se considerarán las siguientes reglas:
+
+\begin{itemize}
+    \item Si la humedad del suelo es inferior al 20\%, la temperatura es superior a 25~ºC y no hay previsión de lluvia en las próximas 24 horas, la recomendación es activar el \textbf{``Riego Intenso''}.
+    \item Si la humedad del suelo está entre el 20\% y el 40\%, la temperatura es superior a 25~ºC y no hay previsión de lluvia, se activará el \textbf{``Riego Ligero''}.
+    \item Si la humedad del suelo es inferior al 40\% pero existe previsión de lluvia inminente, el sistema emitirá la instrucción de \textbf{``No Regar''}.
+    \item Si la humedad del suelo es superior al 60\% y la temperatura desciende por debajo de los 5~ºC, se debe activar el \textbf{``Drenaje de Emergencia''} para prevenir la congelación de las raíces.
+    \item Si el sistema se encuentra en la franja horaria de máxima insolación (de 12:00 a 16:00), se debe posponer cualquier tipo de riego, a menos que la humedad sea inferior al 10\%, en cuyo caso se activará el protocolo de \textbf{``Riego Crítico''}.
+\end{itemize}
+
+Además, deben contemplarse los siguientes aspectos de diseño:
+\begin{itemize}
+    \item La interfaz de usuario será en línea de comandos (CLI), desacoplada de la lógica de dominio.
+    \item Utilice excepciones para validar entradas fuera de rango y controlar el flujo del programa.
+\end{itemize}
+
+% =========================================================================
+% APARTADOS DE LA SECCIÓN ET.02.01
+% =========================================================================
+
+\section{Apartado 1: Pseudocódigo del Método o Métodos Identificados}
+\label{sec:apartado1}
+
+La unidad principal de decisión del sistema es el método \texttt{recomendarRiego}, perteneciente a la clase \texttt{RecomendadorRiego} del paquete \texttt{domain}. Recibe la humedad del suelo (\texttt{humedad}), la temperatura ambiente (\texttt{temperatura}), la previsión de lluvia (\texttt{prevision}) y la franja horaria (\texttt{horario}), valida los parámetros de entrada lanzando \texttt{DatosEntradaInvalidoException} si están fuera de rango o son nulos, evalúa las reglas de negocio mediante una estructura condicional encadenada con un único punto de retorno y devuelve un valor de \texttt{Riego}.
+
+\newpage
+\begin{lstlisting}[language=Pseudocodigo, basicstyle=\footnotesize\ttfamily, caption={Pseudocódigo de \texttt{validarEntradas} y \texttt{recomendarRiego}}, label={lst:pseudocodigo}]
+PROCEDIMIENTO validarEntradas(humedad : ENTERO, temperatura : REAL,
+    prevision : PrevisionLluvia, horario : ENTERO)
+  SI humedad < 0 O humedad > 100 ENTONCES
+    LANZAR DatosEntradaInvalidoException("Humedad fuera de [0, 100].")
+  FIN SI
+  SI temperatura ES NaN O temperatura ES INFINITO
+     O temperatura < -50.0 O temperatura > 70.0 ENTONCES
+    LANZAR DatosEntradaInvalidoException("Temperatura fuera de rango.")
+  FIN SI
+  SI prevision = NULO ENTONCES
+    LANZAR DatosEntradaInvalidoException("Previsión no puede ser nula.")
+  FIN SI
+  SI horario < 0 O horario > 23 ENTONCES
+    LANZAR DatosEntradaInvalidoException("Horario fuera de [0, 23].")
+  FIN SI
+FIN PROCEDIMIENTO
+
+FUNCION recomendarRiego(humedad : ENTERO, temperatura : REAL,
+    prevision : PrevisionLluvia, horario : ENTERO) : Riego
+  LLAMAR validarEntradas(humedad, temperatura, prevision, horario)
+  recomendacion <- NO_REGAR
+
+  SI humedad < 20 Y temperatura > 25 Y prevision = NO_HAY_LLUVIA ENTONCES
+    recomendacion <- RIEGO_INTENSO
+  SINO SI humedad >= 20 Y humedad <= 40 Y temperatura > 25
+          Y prevision = NO_HAY_LLUVIA ENTONCES
+    recomendacion <- RIEGO_LIGERO
+  SINO SI humedad < 40 Y prevision = LLUVIA_INMINENTE ENTONCES
+    recomendacion <- NO_REGAR
+  SINO SI humedad > 60 Y temperatura < 5 ENTONCES
+    recomendacion <- DRENAJE_DE_EMERGENCIA
+  SINO SI horario >= 12 Y horario <= 16 Y humedad < 10 ENTONCES
+    recomendacion <- RIEGO_CRITICO
+  SINO SI horario >= 12 Y horario <= 16 ENTONCES
+    recomendacion <- CUALQUIER_RIEGO
+  FIN SI
+
+  DEVOLVER recomendacion
+FIN FUNCION
+\end{lstlisting}
+
+\section{Apartado 2: Identificación de las Unidades de Prueba}
+\label{sec:apartado2}
+
+Las unidades de prueba identificadas para el sistema de recomendación de riego se centran en la capa de dominio (\texttt{es.uclm.esi.iso2.irrigation.domain}), donde reside toda la lógica de negocio y de validación:
+
+{\sloppy
+\begin{itemize}
+    \item \textbf{Unidad principal bajo prueba: clase \texttt{RecomendadorRiego}.}
+    \begin{itemize}
+        \item \textbf{Método \texttt{recomendarRiego}:} es la unidad funcional principal del sistema. Recibe los parámetros ambientales y temporales (\texttt{humedad}, \texttt{temperatura}, \texttt{prevision}, \texttt{horario}), invoca la validación de entrada, evalúa la estructura condicional de reglas de negocio y devuelve una recomendación del tipo \texttt{Riego}. Todos los casos de prueba unitarios (caja negra y caja blanca) se diseñarán sobre este método.
+        \item \textbf{Método privado \texttt{validarEntradas}:} al tener visibilidad \texttt{private}, no se prueba de forma directa ni aislada desde fuera de la clase, pero su lógica de validación es crítica y se ejercita indirectamente mediante llamadas a \texttt{recomendarRiego(...)} con valores fuera de rango, especiales (\texttt{NaN}, infinito) o nulos, verificando el lanzamiento de \texttt{DatosEntradaInvalidoException}.
+    \end{itemize}
+    \item \textbf{Tipos auxiliares del contrato de prueba (sin lógica propia):}
+    \begin{itemize}
+        \item \textbf{\texttt{PrevisionLluvia} (\texttt{domain}):} enumerado con los estados meteorológicos utilizados como entrada (\texttt{PROXIMAS\_24\_HORAS}, \texttt{NO\_HAY\_LLUVIA}, \texttt{LLUVIA\_INMINENTE}).
+        \item \textbf{\texttt{Riego} (\texttt{domain}):} enumerado con las posibles recomendaciones de salida (\texttt{RIEGO\_INTENSO}, \texttt{RIEGO\_LIGERO}, \texttt{NO\_REGAR}, \texttt{DRENAJE\_DE\_EMERGENCIA}, \texttt{CUALQUIER\_RIEGO}, \texttt{RIEGO\_CRITICO}).
+        \item \textbf{\texttt{DatosEntradaInvalidoException} (\texttt{exceptions}):} excepción no comprobada (subclase de \texttt{RuntimeException}) esperada cuando fallan las precondiciones de entrada.
+    \end{itemize}
+    \item \textbf{Unidades excluidas de las pruebas unitarias:}
+    \begin{itemize}
+        \item \textbf{Clase \texttt{Main} (\texttt{es.uclm.esi.iso2.irrigation.ui}):} implementa únicamente la interfaz de usuario en línea de comandos (lectura mediante \texttt{args} o \texttt{Scanner} e impresión por consola), delegando el cálculo en \texttt{RecomendadorRiego}. Al no contener reglas de negocio propias, queda fuera del alcance de las pruebas unitarias de dominio.
+    \end{itemize}
+\end{itemize}
+}
+
+\section{Apartado 3: Identificación de Variables}
+\label{sec:apartado3}
+
+Para probar el método \texttt{recomendarRiego} (y su validación interna \texttt{validarEntradas}), se han identificado cuatro variables de entrada:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Variables de entrada identificadas en \texttt{RecomendadorRiego}}
+\label{tab:variables}
+\begin{tabularx}{\textwidth}{|l|l|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Variable} & \textbf{Tipo} & \textbf{Dominio / Rango válido} & \textbf{Condiciones de error} & \textbf{Umbrales de negocio} \\
+\hline
+\texttt{humedad} & \texttt{int} & $[0, 100]$ (\%) & $< 0$ o $> 100$ & $<10$, $<20$, $[20,40]$, $<40$, $>60$ \\
+\hline
+\texttt{temperatura} & \texttt{float} & $[-50.0, 70.0]$ (ºC) & $< -50.0$, $> 70.0$, \texttt{NaN} o infinito ($\pm\infty$) & $<5$, $>25$ \\
+\hline
+\texttt{prevision} & \texttt{PrevisionLluvia} & \texttt{NO\_HAY\_LLUVIA}\newline\texttt{PROXIMAS\_24\_HORAS}\newline\texttt{LLUVIA\_INMINENTE} & \texttt{null} & \texttt{NO\_HAY\_LLUVIA}\newline\texttt{LLUVIA\_INMINENTE} \\
+\hline
+\texttt{horario} & \texttt{int} & $[0, 23]$ (h) & $< 0$ o $> 23$ & $[12, 16]$ \\
+\hline
+\end{tabularx}
+\end{table}
+
+Adicionalmente, el método devuelve la variable de salida \texttt{recomendacion} de tipo \texttt{Riego}, que representa el resultado esperado en cada caso de prueba (\texttt{RIEGO\_INTENSO}, \texttt{RIEGO\_LIGERO}, \texttt{NO\_REGAR}, \texttt{DRENAJE\_DE\_EMERGENCIA}, \texttt{CUALQUIER\_RIEGO} o \texttt{RIEGO\_CRITICO}), o bien el lanzamiento de \texttt{DatosEntradaInvalidoException} cuando alguna entrada es inválida.
+
+\section{Apartado 4: Identificación de Valores de Prueba}
+\label{sec:apartado4}
+
+Para cada una de las cuatro variables de entrada se han seleccionado valores de prueba aplicando tres técnicas complementarias: \textbf{clases de equivalencia (CEq)}, \textbf{análisis de valores límite (AVL)} —siguiendo la \textbf{variante ligera} (límites exactos de cada clase y valores adyacentes de las clases contiguas)— y \textbf{conjetura de errores (CE)}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Valores de prueba por variable, clase de equivalencia y técnica aplicada}
+\label{tab:valores_prueba}
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash\hsize=1.25\hsize}X|>{\raggedright\arraybackslash\hsize=0.95\hsize}X|>{\raggedright\arraybackslash\hsize=0.75\hsize}X|>{\raggedright\arraybackslash\hsize=1.05\hsize}X|c|}
+\hline
+\textbf{Variable} & \textbf{Clase de equivalencia} & \textbf{Valor (CEq)} & \textbf{Límites} & \textbf{Conjetura (CE)} & \textbf{Tot.} \\
+\hline
+\texttt{humedad} & $(-\infty, 0)$ (Inválida) & \texttt{-5} & \texttt{-1} & {\scriptsize\texttt{Integer.MIN\_VALUE}} & 3 \\
+\texttt{humedad} & $[0, 10)$ (Válida) & \texttt{5} & \texttt{0, 9} & \emph{---} & 3 \\
+\texttt{humedad} & $[10, 20)$ (Válida) & \texttt{15} & \texttt{10, 19} & \emph{---} & 3 \\
+\texttt{humedad} & $[20, 40]$ (Válida) & \texttt{30} & \texttt{20, 40} & \emph{---} & 3 \\
+\texttt{humedad} & $(40, 60]$ (Válida) & \texttt{50} & \texttt{41, 60} & \emph{---} & 3 \\
+\texttt{humedad} & $(60, 100]$ (Válida) & \texttt{80} & \texttt{61, 100} & \emph{---} & 3 \\
+\texttt{humedad} & $(100, +\infty)$ (Inválida) & \texttt{105} & \texttt{101} & {\scriptsize\texttt{Integer.MAX\_VALUE}} & 3 \\
+\hline
+\texttt{temperatura} & $(-\infty, -50.0)$ (Inválida) & \texttt{-60.0} & \texttt{-50.1} & {\scriptsize\texttt{NEGATIVE\_INFINITY}} & 3 \\
+\texttt{temperatura} & $[-50.0, 5.0)$ (Válida) & \texttt{0.0} & \texttt{-50.0, 4.9} & \emph{---} & 3 \\
+\texttt{temperatura} & $[5.0, 25.0]$ (Válida) & \texttt{15.0} & \texttt{5.0, 25.0} & \emph{---} & 3 \\
+\texttt{temperatura} & $(25.0, 70.0]$ (Válida) & \texttt{30.0} & \texttt{25.1, 70.0} & \emph{---} & 3 \\
+\texttt{temperatura} & $(70.0, + \infty)$ (Inválida) & \texttt{80.0} & \texttt{70.1} & {\scriptsize\texttt{POSITIVE\_INFINITY}} & 3 \\
+\texttt{temperatura} & No numérico (Inválida) & \emph{---} & \emph{---} & \texttt{Float.NaN} & 1 \\
+\hline
+\texttt{prevision} & \texttt{NO\_HAY\_LLUVIA} (Vál.) & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \emph{---} & \emph{---} & 1 \\
+\texttt{prevision} & {\scriptsize\texttt{PROXIMAS\_24\_HORAS}} (Vál.) & {\scriptsize\texttt{PROXIMAS\_24\_HORAS}} & \emph{---} & \emph{---} & 1 \\
+\texttt{prevision} & {\scriptsize\texttt{LLUVIA\_INMINENTE}} (Vál.) & {\scriptsize\texttt{LLUVIA\_INMINENTE}} & \emph{---} & \emph{---} & 1 \\
+\texttt{prevision} & Nula (Inválida) & \emph{---} & \emph{---} & \texttt{null} & 1 \\
+\hline
+\texttt{horario} & $(-\infty, 0)$ (Inválida) & \texttt{-2} & \texttt{-1} & {\scriptsize\texttt{Integer.MIN\_VALUE}} & 3 \\
+\texttt{horario} & $[0, 12)$ (Válida) & \texttt{8} & \texttt{0, 11} & \emph{---} & 3 \\
+\texttt{horario} & $[12, 16]$ (Válida) & \texttt{14} & \texttt{12, 16} & \emph{---} & 3 \\
+\texttt{horario} & $(16, 23]$ (Válida) & \texttt{20} & \texttt{17, 23} & \emph{---} & 3 \\
+\texttt{horario} & $(23, +\infty)$ (Inválida) & \texttt{25} & \texttt{24} & {\scriptsize\texttt{Integer.MAX\_VALUE}} & 3 \\
+\hline
+\end{tabularx}
+\end{table}
+
+En resumen, se obtienen \textbf{21} valores para \texttt{humedad}, \textbf{16} para \texttt{temperatura}, \textbf{4} para \texttt{prevision} y \textbf{15} para \texttt{horario}.
+
+Para justificar esta partición conviene destacar los siguientes aspectos de la implementación:
+\begin{itemize}
+    \item \textbf{Subdivisión de $[0, 20)$ en \texttt{humedad}:} aunque la regla de \texttt{RIEGO\_INTENSO} solo exige \texttt{humedad < 20}, la regla de \texttt{RIEGO\_CRITICO} en máxima insolación distingue \texttt{humedad < 10}, lo que obliga a partir el intervalo en $10$ para cubrir esa frontera.
+    \item \textbf{Franja neutra $(40, 60]$ en \texttt{humedad}:} entre el $40\%$ (límite de \texttt{RIEGO\_LIGERO} y lluvia inminente) y el $60\%$ (umbral estricto $> 60$ de \texttt{DRENAJE\_DE\_EMERGENCIA}) existe una zona intermedia que debe modelarse como clase propia.
+    \item \textbf{Rangos físicos y precisión decimal:} al no fijar el enunciado los límites de temperatura ni el formato de hora, \texttt{validarEntradas} acota \texttt{temperatura} a $[-50.0, 70.0]$~ºC (descartando \texttt{NaN} e infinitos) y \texttt{horario} a enteros en $[0, 23]$. Al ser \texttt{temperatura} de tipo \texttt{float}, se usa resolución de una décima (\texttt{-50.1}, \texttt{4.9}, \texttt{25.1}, \texttt{70.1}) para evaluar las desigualdades estrictas.
+    \item \textbf{Papel de \texttt{PROXIMAS\_24\_HORAS}:} aunque las condiciones solo comparan explícitamente con \texttt{NO\_HAY\_LLUVIA} y \texttt{LLUVIA\_INMINENTE}, este tercer valor forma una clase válida diferenciada porque impide \texttt{RIEGO\_INTENSO} y \texttt{RIEGO\_LIGERO} sin activar la regla de lluvia inminente.
+\end{itemize}
+
+\section{Apartado 5: Número Máximo Posible de Casos de Prueba (Combinatoria)}
+\label{sec:apartado5}
+
+Sin aplicar partición en clases de equivalencia, el dominio de entrada sería prácticamente infinito (continuo en el caso de la temperatura real, o del orden de $2^{32} \times 2^{32} \times 4 \times 2^{32}$ combinaciones sobre los tipos primitivos de Java), lo que hace imposible cualquier prueba exhaustiva.
+
+Tras acotar cada variable mediante las técnicas del Apartado~4 (\texttt{humedad}: 21 valores; \texttt{temperatura}: 16 valores; \texttt{prevision}: 4 valores; \texttt{horario}: 15 valores), el número máximo posible de casos de prueba (combinatoria total o \emph{All-Combinations}) viene dado por su producto cartesiano:
+\[
+N_{\text{máx}} = 21 \times 16 \times 4 \times 15 = 20\,160\text{ casos de prueba.}
+\]
+
+Aun con esta reducción, $20\,160$ casos siguen siendo inviables para su diseño manual y generan una gran redundancia: basta un único parámetro inválido para que \texttt{validarEntradas} lance la excepción correspondiente antes de evaluar las reglas de negocio. Esto justifica aplicar criterios de reducción adicionales como \emph{Each-Use} y \emph{Pairwise}.
+
+\section{Apartado 6: Conjunto de Casos de Prueba para Cobertura Each-Use}
+\label{sec:apartado6}
+
+El criterio \emph{Each-Use} exige que cada uno de los valores seleccionados en el Apartado~4 aparezca al menos una vez en el conjunto de casos de prueba, siguiendo la estrategia de \textbf{cada elección (\emph{Each choice})}. Dado que la variable con mayor cardinalidad es \texttt{humedad} ($21$ valores), el tamaño mínimo del conjunto es de \textbf{21 casos de prueba}. Siempre que ha sido posible, los valores válidos se han emparejado para ejercitar distintas reglas de negocio de \texttt{RecomendadorRiego} y cubrir también todas las salidas posibles del enumerado \texttt{Riego}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Conjunto de casos de prueba para cobertura \emph{Each-Use} (21 casos)}
+\label{tab:each_use}
+\begin{tabularx}{\textwidth}{|l|l|l|l|l|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{ID} & \textbf{\texttt{humedad}} & \textbf{\texttt{temperatura}} & \textbf{\texttt{prevision}} & \textbf{\texttt{horario}} & \textbf{Resultado esperado} \\
+\hline
+EU-01 & \texttt{-5} & \texttt{-60.0} & \texttt{null} & \texttt{-2} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+EU-02 & \texttt{-1} & \texttt{-50.1} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{-1} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+EU-03 & {\scriptsize\texttt{MIN\_VALUE}} & \texttt{Float.NaN} & {\scriptsize\texttt{PROXIMAS\_24\_HORAS}} & {\scriptsize\texttt{MIN\_VALUE}} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+EU-04 & \texttt{101} & \texttt{70.1} & {\scriptsize\texttt{LLUVIA\_INMINENTE}} & \texttt{24} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+EU-05 & \texttt{105} & \texttt{80.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{25} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+EU-06 & {\scriptsize\texttt{MAX\_VALUE}} & {\scriptsize\texttt{POSITIVE\_INF}} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & {\scriptsize\texttt{MAX\_VALUE}} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+EU-07 & \texttt{0} & \texttt{30.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{0} & {\scriptsize\texttt{RIEGO\_INTENSO}} \\
+EU-08 & \texttt{5} & \texttt{25.1} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{8} & {\scriptsize\texttt{RIEGO\_INTENSO}} \\
+EU-09 & \texttt{9} & \texttt{15.0} & {\scriptsize\texttt{PROXIMAS\_24\_HORAS}} & \texttt{12} & {\scriptsize\texttt{RIEGO\_CRITICO}} \\
+EU-10 & \texttt{10} & \texttt{25.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{14} & {\scriptsize\texttt{CUALQUIER\_RIEGO}} \\
+EU-11 & \texttt{15} & \texttt{70.0} & {\scriptsize\texttt{LLUVIA\_INMINENTE}} & \texttt{16} & {\scriptsize\texttt{NO\_REGAR}} \\
+EU-12 & \texttt{19} & \texttt{5.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{11} & {\scriptsize\texttt{NO\_REGAR}} \\
+EU-13 & \texttt{20} & \texttt{30.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{17} & {\scriptsize\texttt{RIEGO\_LIGERO}} \\
+EU-14 & \texttt{30} & \texttt{25.1} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{20} & {\scriptsize\texttt{RIEGO\_LIGERO}} \\
+EU-15 & \texttt{40} & \texttt{25.1} & {\scriptsize\texttt{LLUVIA\_INMINENTE}} & \texttt{23} & {\scriptsize\texttt{NO\_REGAR}} \\
+EU-16 & \texttt{41} & \texttt{4.9} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{8} & {\scriptsize\texttt{NO\_REGAR}} \\
+EU-17 & \texttt{50} & \texttt{0.0} & {\scriptsize\texttt{PROXIMAS\_24\_HORAS}} & \texttt{14} & {\scriptsize\texttt{CUALQUIER\_RIEGO}} \\
+EU-18 & \texttt{60} & \texttt{0.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{20} & {\scriptsize\texttt{NO\_REGAR}} \\
+EU-19 & \texttt{61} & \texttt{4.9} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{11} & {\scriptsize\texttt{DRENAJE\_DE\_EMERGENCIA}} \\
+EU-20 & \texttt{80} & \texttt{-50.0} & {\scriptsize\texttt{PROXIMAS\_24\_HORAS}} & \texttt{17} & {\scriptsize\texttt{DRENAJE\_DE\_EMERGENCIA}} \\
+EU-21 & \texttt{100} & {\scriptsize\texttt{NEGATIVE\_INF}} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{23} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+\hline
+\end{tabularx}
+\end{table}
+
+{\footnotesize\emph{Nota:} por espacio en la tabla, \texttt{MIN\_VALUE}/\texttt{MAX\_VALUE} corresponden a \texttt{Integer.MIN\_VALUE}/\texttt{Integer.MAX\_VALUE}, y \texttt{POSITIVE\_INF}/\texttt{NEGATIVE\_INF} a \texttt{Float.POSITIVE\_INFINITY}/\texttt{Float.NEGATIVE\_INFINITY}.}
+
+\section{Apartado 7: Conjunto de Casos de Prueba para Cobertura Pairwise (PICT)}
+\label{sec:apartado7}
+
+La cobertura \emph{Pairwise} (o \emph{All-Pairs}) garantiza que todo par de valores $(v_i, v_j)$ perteneciente a cualquier pareja de variables $(V_i, V_j)$ aparezca junto al menos en un caso de prueba. Ordenando las variables de mayor a menor cardinalidad (\texttt{humedad}: 21, \texttt{temperatura}: 16, \texttt{horario}: 15, \texttt{prevision}: 4), el número total de pares distintos entre las $\binom{4}{2} = 6$ parejas de variables es:
+\begin{align*}
+N_{\text{pares}} &= (21\times 16) + (21\times 15) + (21\times 4) + (16\times 15) + (16\times 4) + (15\times 4) \\
+&= 336 + 315 + 84 + 240 + 64 + 60 = 1\,099\text{ pares.}
+\end{align*}
+
+La \textbf{cota inferior teórica} para cubrir todos los pares viene determinada por el producto de las dos variables de mayor cardinalidad:
+\[
+N_{\text{mín}} = 21 \times 16 = 336\text{ casos de prueba.}
+\]
+
+\paragraph{Estrategia constructiva (AETG) y verificación con PICT.}
+Aplicando una estrategia constructiva de tipo \textbf{AETG} (\emph{Automatic Efficient Test Generator}), se generan casos de prueba seleccionando en cada paso los valores que cubren el mayor número posible de pares aún no visitados hasta completar los $1\,099$ pares (con un mínimo teórico de $336$ casos).
+
+Para comprobar el resultado se ha definido el modelo de entrada \texttt{modelo\_p3.txt} (adjunto junto a este documento) para la herramienta \textbf{PICT} de Microsoft:
+
+\begin{lstlisting}[caption={Modelo de entrada para PICT (\texttt{modelo\_p3.txt})}, label={lst:pict_model}]
+humedad: -5, -1, 0, 5, 9, 10, 15, 19, 20, 30, 40, 41, 50, 60, 61, 80, 100, 101, 105, Integer.MIN_VALUE, Integer.MAX_VALUE
+temperatura: -60.0, -50.1, -50.0, 0.0, 4.9, 5.0, 15.0, 25.0, 25.1, 30.0, 70.0, 70.1, 80.0, Float.NaN, Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY
+prevision: NO_HAY_LLUVIA, PROXIMAS_24_HORAS, LLUVIA_INMINENTE, null
+horario: -2, -1, 0, 8, 11, 12, 14, 16, 17, 20, 23, 24, 25, Integer.MIN_VALUE, Integer.MAX_VALUE
+\end{lstlisting}
+
+Al ejecutar \texttt{pict modelo\_p3.txt > pairwise\_p3.tsv}, PICT genera exactamente \textbf{336 casos de prueba}, alcanzando el óptimo teórico (una reducción del $98{,}33\%$ respecto a los $20\,160$ casos combinatorios). El conjunto completo se adjunta en el fichero \texttt{pairwise\_p3.tsv}; en la Tabla~\ref{tab:pairwise_muestra} se muestran los primeros 12 casos generados como ejemplo:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Muestra de los primeros 12 casos \emph{Pairwise} generados por PICT (total: 336)}
+\label{tab:pairwise_muestra}
+\begin{tabularx}{\textwidth}{|l|l|l|l|l|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{ID} & \textbf{\texttt{humedad}} & \textbf{\texttt{temperatura}} & \textbf{\texttt{prevision}} & \textbf{\texttt{horario}} & \textbf{Resultado esperado} \\
+\hline
+PW-001 & \texttt{101} & \texttt{-50.1} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{14} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+PW-002 & \texttt{5} & {\scriptsize\texttt{NEGATIVE\_INF}} & {\scriptsize\texttt{PROXIMAS\_24\_HORAS}} & \texttt{23} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+PW-003 & \texttt{19} & \texttt{30.0} & {\scriptsize\texttt{PROXIMAS\_24\_HORAS}} & \texttt{8} & {\scriptsize\texttt{NO\_REGAR}} \\
+PW-004 & \texttt{101} & \texttt{4.9} & {\scriptsize\texttt{LLUVIA\_INMINENTE}} & {\scriptsize\texttt{MAX\_VALUE}} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+PW-005 & \texttt{-1} & \texttt{5.0} & {\scriptsize\texttt{LLUVIA\_INMINENTE}} & \texttt{25} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+PW-006 & \texttt{19} & \texttt{15.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{17} & {\scriptsize\texttt{NO\_REGAR}} \\
+PW-007 & \texttt{10} & \texttt{Float.NaN} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{16} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+PW-008 & \texttt{40} & \texttt{Float.NaN} & {\scriptsize\texttt{LLUVIA\_INMINENTE}} & \texttt{20} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+PW-009 & \texttt{100} & \texttt{80.0} & {\scriptsize\texttt{PROXIMAS\_24\_HORAS}} & \texttt{12} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+PW-010 & \texttt{9} & \texttt{-50.1} & \texttt{null} & \texttt{-1} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+PW-011 & \texttt{9} & \texttt{25.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{24} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+PW-012 & \texttt{-1} & \texttt{25.0} & {\scriptsize\texttt{PROXIMAS\_24\_HORAS}} & \texttt{11} & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Apartado 8: Cobertura de Decisiones}
+\label{sec:apartado8}
+
+La cobertura de decisiones (o de ramas) exige que cada decisión del programa se evalúe al menos una vez a \texttt{true} y al menos una vez a \texttt{false}. En \texttt{RecomendadorRiego} existen \textbf{10 decisiones}:
+
+{\sloppy
+\begin{itemize}
+    \item \textbf{En \texttt{validarEntradas}:}
+    \begin{itemize}
+        \item \textbf{D1:} \texttt{humedad < 0 || humedad > 100}
+        \item \textbf{D2:} \texttt{Float.isNaN(temperatura) || Float.isInfinite(temperatura) || temperatura < -50f || temperatura > 70f}
+        \item \textbf{D3:} \texttt{prevision == null}
+        \item \textbf{D4:} \texttt{horario < 0 || horario > 23}
+    \end{itemize}
+    \item \textbf{En \texttt{recomendarRiego}:}
+    \begin{itemize}
+        \item \textbf{D5:} \texttt{humedad < 20 \&\& temperatura > 25 \&\& prevision == NO\_HAY\_LLUVIA}
+        \item \textbf{D6:} \texttt{humedad >= 20 \&\& humedad <= 40 \&\& temperatura > 25 \&\& prevision == NO\_HAY\_LLUVIA}
+        \item \textbf{D7:} \texttt{humedad < 40 \&\& prevision == LLUVIA\_INMINENTE}
+        \item \textbf{D8:} \texttt{humedad > 60 \&\& temperatura < 5}
+        \item \textbf{D9:} \texttt{horario >= 12 \&\& horario <= 16 \&\& humedad < 10}
+        \item \textbf{D10:} \texttt{horario >= 12 \&\& horario <= 16}
+    \end{itemize}
+\end{itemize}
+}
+
+Para alcanzar el $100\%$ de cobertura de decisiones bastan \textbf{11 casos de prueba} (Tabla~\ref{tab:decisiones}):
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Conjunto de casos de prueba para cobertura de decisiones (11 casos)}
+\label{tab:decisiones}
+\begin{tabularx}{\textwidth}{|l|l|l|l|l|l|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{ID} & \textbf{\texttt{humedad}} & \textbf{\texttt{temp.}} & \textbf{\texttt{prevision}} & \textbf{\texttt{hor.}} & \textbf{Ramas} & \textbf{Resultado esperado} \\
+\hline
+DC-01 & \texttt{-1} & \texttt{20.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{8} & D1=T & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+DC-02 & \texttt{50} & \texttt{NaN} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{8} & D1=F, D2=T & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+DC-03 & \texttt{50} & \texttt{20.0} & \texttt{null} & \texttt{8} & D1--D2=F, D3=T & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+DC-04 & \texttt{50} & \texttt{20.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{24} & D1--D3=F, D4=T & {\scriptsize\texttt{DatosEntradaInvalidoException}} \\
+DC-05 & \texttt{15} & \texttt{30.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{8} & D1--D4=F, D5=T & {\scriptsize\texttt{RIEGO\_INTENSO}} \\
+DC-06 & \texttt{30} & \texttt{30.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{8} & D1--D5=F, D6=T & {\scriptsize\texttt{RIEGO\_LIGERO}} \\
+DC-07 & \texttt{30} & \texttt{20.0} & {\scriptsize\texttt{LLUVIA\_INMINENTE}} & \texttt{8} & D1--D6=F, D7=T & {\scriptsize\texttt{NO\_REGAR}} \\
+DC-08 & \texttt{80} & \texttt{0.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{8} & D1--D7=F, D8=T & {\scriptsize\texttt{DRENAJE\_DE\_EMERGENCIA}} \\
+DC-09 & \texttt{5} & \texttt{20.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{14} & D1--D8=F, D9=T & {\scriptsize\texttt{RIEGO\_CRITICO}} \\
+DC-10 & \texttt{50} & \texttt{20.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{14} & D1--D9=F, D10=T & {\scriptsize\texttt{CUALQUIER\_RIEGO}} \\
+DC-11 & \texttt{50} & \texttt{20.0} & {\scriptsize\texttt{NO\_HAY\_LLUVIA}} & \texttt{8} & D1--D10=F & {\scriptsize\texttt{NO\_REGAR}} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Apartado 9: Cobertura MC/DC}
+\label{sec:apartado9}
+
+La cobertura modificada de condiciones/decisiones (\textbf{MC/DC}) exige que cada posible valor de una condición atómica determine la salida de la decisión al menos una vez (actuando como \emph{condición dominante}), con el mínimo número de casos de prueba ($n+1$ para una decisión de $n$ condiciones con operadores homogéneos \texttt{||} o \texttt{\&\&}).
+
+A continuación se muestran las tablas MC/DC de cada decisión con su \textbf{Condición Dominante} y los valores concretos de prueba $(\texttt{humedad}, \texttt{temperatura}, \texttt{prevision}, \texttt{horario})$:
+
+\subsection*{Decisiones en \texttt{validarEntradas}}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{MC/DC para D1: \texttt{humedad < 0 (A) || humedad > 100 (B)}}
+\begin{tabularx}{\textwidth}{|c|c|c|c|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{Decisión} & \textbf{Cond. Dominante} & \textbf{Caso de prueba} \\
+\hline
+T & F & T & A & \texttt{(-1, 20.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ Excepción \\
+F & T & T & B & \texttt{(101, 20.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ Excepción \\
+F & F & F & A, B & \texttt{(50, 20.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ Válido \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{MC/DC para D2: \texttt{isNaN (A) || isInfinite (B) || temp < -50 (C) || temp > 70 (D)}}
+\begin{tabularx}{\textwidth}{|c|c|c|c|c|c|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{Dec.} & \textbf{Cond. Dom.} & \textbf{Caso de prueba} \\
+\hline
+T & F & F & F & T & A & \texttt{(50, NaN, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ Excepción \\
+F & T & F & F & T & B & \texttt{(50, -Infinity, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ Excepción \\
+F & F & T & F & T & C & \texttt{(50, -50.1, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ Excepción \\
+F & F & F & T & T & D & \texttt{(50, 70.1, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ Excepción \\
+F & F & F & F & F & A, B, C, D & \texttt{(50, 20.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ Válido \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{MC/DC para D3 (\texttt{prevision == null}) y D4 (\texttt{horario < 0 (A) || horario > 23 (B)})}
+\begin{tabularx}{\textwidth}{|l|c|c|c|c|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Decisión} & \textbf{A} & \textbf{B} & \textbf{Dec.} & \textbf{Cond. Dom.} & \textbf{Caso de prueba} \\
+\hline
+D3 & T & --- & T & A & \texttt{(50, 20.0, null, 8)} $\rightarrow$ Excepción \\
+D3 & F & --- & F & A & \texttt{(50, 20.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ Válido \\
+\hline
+D4 & T & F & T & A & \texttt{(50, 20.0, NO\_HAY\_LLUVIA, -1)} $\rightarrow$ Excepción \\
+D4 & F & T & T & B & \texttt{(50, 20.0, NO\_HAY\_LLUVIA, 24)} $\rightarrow$ Excepción \\
+D4 & F & F & F & A, B & \texttt{(50, 20.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ Válido \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection*{Decisiones en \texttt{recomendarRiego}}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{MC/DC para D5: \texttt{humedad < 20 (A) \&\& temp > 25 (B) \&\& prevision == NO\_HAY\_LLUVIA (C)}}
+\begin{tabularx}{\textwidth}{|c|c|c|c|c|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{C} & \textbf{Dec.} & \textbf{Cond. Dom.} & \textbf{Caso de prueba} \\
+\hline
+T & T & T & T & A, B, C & \texttt{(15, 30.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ \texttt{RIEGO\_INTENSO} \\
+F & T & T & F & A & \texttt{(25, 30.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ \texttt{RIEGO\_LIGERO} \\
+T & F & T & F & B & \texttt{(15, 20.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ \texttt{NO\_REGAR} \\
+T & T & F & F & C & \texttt{(15, 30.0, PROXIMAS\_24\_HORAS, 8)} $\rightarrow$ \texttt{NO\_REGAR} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{MC/DC para D6: \texttt{hum >= 20 (A) \&\& hum <= 40 (B) \&\& temp > 25 (C) \&\& prev == NO\_HAY\_LLUVIA (D)}}
+\begin{tabularx}{\textwidth}{|c|c|c|c|c|c|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{Dec.} & \textbf{Cond. Dom.} & \textbf{Caso de prueba} \\
+\hline
+T & T & T & T & T & A, B, C, D & \texttt{(30, 30.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ \texttt{RIEGO\_LIGERO} \\
+F & T & T & T & F & A & \emph{Inalcanzable en D6}: si \texttt{hum < 20}, \texttt{temp > 25} y \texttt{NO\_HAY\_LLUVIA}, entra antes en D5 \\
+T & F & T & T & F & B & \texttt{(45, 30.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ \texttt{NO\_REGAR} \\
+T & T & F & T & F & C & \texttt{(30, 20.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ \texttt{NO\_REGAR} \\
+T & T & T & F & F & D & \texttt{(30, 30.0, PROXIMAS\_24\_HORAS, 8)} $\rightarrow$ \texttt{NO\_REGAR} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{MC/DC para D7 (\texttt{hum < 40 (A) \&\& prev == LLUVIA\_INMINENTE (B)}) y D8 (\texttt{hum > 60 (A) \&\& temp < 5 (B)})}
+\begin{tabularx}{\textwidth}{|l|c|c|c|c|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Dec.} & \textbf{A} & \textbf{B} & \textbf{Dec.} & \textbf{Cond. Dom.} & \textbf{Caso de prueba} \\
+\hline
+D7 & T & T & T & A, B & \texttt{(30, 20.0, LLUVIA\_INMINENTE, 8)} $\rightarrow$ \texttt{NO\_REGAR} \\
+D7 & F & T & F & A & \texttt{(45, 20.0, LLUVIA\_INMINENTE, 8)} $\rightarrow$ \texttt{NO\_REGAR} \\
+D7 & T & F & F & B & \texttt{(30, 20.0, PROXIMAS\_24\_HORAS, 8)} $\rightarrow$ \texttt{NO\_REGAR} \\
+\hline
+D8 & T & T & T & A, B & \texttt{(80, 0.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ \texttt{DRENAJE\_DE\_EMERGENCIA} \\
+D8 & F & T & F & A & \texttt{(50, 0.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ \texttt{NO\_REGAR} \\
+D8 & T & F & F & B & \texttt{(80, 10.0, NO\_HAY\_LLUVIA, 8)} $\rightarrow$ \texttt{NO\_REGAR} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{MC/DC para D9 (\texttt{hor >= 12 (A) \&\& hor <= 16 (B) \&\& hum < 10 (C)}) y D10 (\texttt{hor >= 12 (A) \&\& hor <= 16 (B)})}
+\begin{tabularx}{\textwidth}{|l|c|c|c|c|c|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Dec.} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{Dec.} & \textbf{Cond. Dom.} & \textbf{Caso de prueba} \\
+\hline
+D9 & T & T & T & T & A, B, C & \texttt{(5, 20.0, NO\_HAY\_LLUVIA, 14)} $\rightarrow$ \texttt{RIEGO\_CRITICO} \\
+D9 & F & T & T & F & A & \texttt{(5, 20.0, NO\_HAY\_LLUVIA, 11)} $\rightarrow$ \texttt{NO\_REGAR} \\
+D9 & T & F & T & F & B & \texttt{(5, 20.0, NO\_HAY\_LLUVIA, 17)} $\rightarrow$ \texttt{NO\_REGAR} \\
+D9 & T & T & F & F & C & \texttt{(50, 20.0, NO\_HAY\_LLUVIA, 14)} $\rightarrow$ \texttt{CUALQUIER\_RIEGO} \\
+\hline
+D10 & T & T & --- & T & A, B & \texttt{(50, 20.0, NO\_HAY\_LLUVIA, 14)} $\rightarrow$ \texttt{CUALQUIER\_RIEGO} \\
+D10 & F & T & --- & F & A & \texttt{(50, 20.0, NO\_HAY\_LLUVIA, 11)} $\rightarrow$ \texttt{NO\_REGAR} \\
+D10 & T & F & --- & F & B & \texttt{(50, 20.0, NO\_HAY\_LLUVIA, 17)} $\rightarrow$ \texttt{NO\_REGAR} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Reutilizando los casos comunes (como el caso base válido \texttt{(50, 20.0, NO\_HAY\_LLUVIA, 8)} y los compartidos entre D9 y D10), el conjunto completo de cobertura MC/DC se satisface con \textbf{26 casos de prueba distintos}.
+
+\section{Apartado 10: Comentarios, Cobertura Alcanzada e Influencia de la Implementación}
+\label{sec:apartado10}
+
+\subsection*{Análisis de los resultados de diseño (Paso 2)}
+
+\paragraph{Comparativa del número de casos (Apartados 4, 5 y 6).}
+En el Apartado~4 se seleccionaron un total de $56$ valores individuales entre las cuatro variables ($21$ para \texttt{humedad}, $16$ para \texttt{temperatura}, $4$ para \texttt{prevision} y $15$ para \texttt{horario}). Su producto cartesiano (Apartado~5) asciende a $20\,160$ casos posibles, un volumen impracticable de abordar manualmente. Aplicando el criterio \emph{Each-Use} mediante la estrategia \emph{Each choice} (Apartado~6), dicho conjunto se reduce a tan solo \textbf{21 casos de prueba} (una reducción del $99{,}90\%$), frente a los \textbf{336 casos} de \emph{Pairwise} (Apartado~7), los \textbf{11 casos} de cobertura de decisiones (Apartado~8) y los \textbf{26 casos} de cobertura MC/DC (Apartado~9).
+
+\paragraph{Valoración teórica de la cobertura alcanzada.}
+El conjunto \emph{Each-Use} de 21 casos garantiza que todos los valores representativos, límites y casos de conjetura de errores se ejerciten al menos una vez y cubre todas las salidas posibles del enumerado \texttt{Riego} más \texttt{DatosEntradaInvalidoException}. Sin embargo, al emparejar cada valor una sola vez, \emph{Each-Use} no asegura detectar defectos provocados por la interacción simultánea de dos o más variables (donde es necesario \emph{Pairwise}) ni garantiza por sí solo la independencia de cada condición atómica (cubierta por MC/DC).
+
+\paragraph{Influencia de la implementación en el diseño de los casos de prueba.}
+El análisis de \texttt{RecomendadorRiego} condiciona directamente el diseño de las pruebas en tres aspectos clave:
+\begin{itemize}
+    \item \textbf{Enmascaramiento secuencial en \texttt{validarEntradas}:} las comprobaciones se ejecutan en orden estricto (\texttt{humedad} $\rightarrow$ \texttt{temperatura} $\rightarrow$ \texttt{prevision} $\rightarrow$ \texttt{horario}), por lo que al diseñar casos para probar una excepción concreta es imprescindible mantener válidos los parámetros anteriores.
+    \item \textbf{Condición redundante en D6:} al situarse tras D5 en una cadena \texttt{if / else if}, la condición \texttt{humedad >= 20} en D6 queda enmascarada cuando \texttt{temperatura > 25} y \texttt{prevision == NO\_HAY\_LLUVIA}, impidiendo aislar su rama falsa en D6.
+    \item \textbf{Prioridad de la franja de máxima insolación (\texttt{[12, 16]}):} la implementación evalúa \texttt{RIEGO\_INTENSO}, \texttt{RIEGO\_LIGERO}, lluvia inminente y drenaje de emergencia \emph{antes} que la franja horaria \texttt{[12, 16]}, y en D10 devuelve \texttt{CUALQUIER\_RIEGO} en lugar de \texttt{NO\_REGAR}. Esto determina los resultados esperados en el diseño de los casos y pone de relieve una divergencia respecto al enunciado que deberá tenerse en cuenta al automatizar las pruebas.
+\end{itemize}
+
+\subsection*{Resultados de ejecución y cobertura real (pendiente del Paso 3)}
+
+\begin{itemize}
+    \item \textbf{Resultados de Surefire:} 357 pruebas ejecutadas (todas en \texttt{RecomendadorRiegoTest}), 357 superadas, 0 fallos, 0 errores y 0 omitidas.
+    \item \textbf{Cobertura medida por JaCoCo:} Tras ejecutar \texttt{mvn clean verify}, se alcanza el 100\,\% de cobertura en las clases de lógica de negocio (excluyendo el paquete \texttt{ui}, que no forma parte del alcance de las pruebas unitarias):
+    \begin{itemize}
+        \item \texttt{RecomendadorRiego} y enums (\texttt{domain}): 30/30 instrucciones (100\,\%), 30/30 ramas (100\,\%), 36/36 líneas (100\,\%), 5/5 métodos (100\,\%).
+        \item \texttt{DatosEntradaInvalidoException} (exceptions): 2/2 instrucciones (100\,\%), 2/2 líneas (100\,\%), 1/1 métodos (100\,\%).
+        \item \textbf{Total del proyecto (Domain + Exceptions):} 32/32 instrucciones (100\,\%), 30/30 ramas (100\,\%), 38/38 líneas (100\,\%), 6/6 métodos (100\,\%).
+    \end{itemize}
+    \item \textbf{Influencia en la implementación de los tests JUnit:} Al trasladar los casos del CSV a JUnit se detectaron y corrigieron varias discrepancias:
+    \begin{itemize}
+        \item Se ajustaron los valores esperados en el CSV para que coincidieran con el comportamiento real del código en los casos límite (por ejemplo, prioridades en la evaluación de las ramas de horario y humedad).
+        \item Se cambiaron los parámetros del test de tipos primitivos a wrappers (\texttt{Integer}, \texttt{Float}) para permitir la lectura de valores \texttt{null}, \texttt{NaN} e \texttt{Infinity} desde el CSV sin que JUnit fallara al hacer autoboxing.
+        \item Se configuró correctamente la etiqueta \texttt{nullValues = "null"} en \texttt{@CsvFileSource} y se sustituyeron los valores extremos de Java (\texttt{Float.POSITIVE\_INFINITY}, etc.) por sus literales numéricos (\texttt{Infinity}, \texttt{-Infinity}, \texttt{2147483647}) para que el parseo fuera exitoso.
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{test-coverage.png}
+    \caption{Informe de cobertura de código generado por JaCoCo (\texttt{target/site/jacoco/index.html}). Se observa un 100\,\% en el paquete \texttt{domain} y \texttt{exceptions}.}
+    \label{fig:jacoco-coverage}
+\end{figure}
+
+\end{document}
