@@ -44,20 +44,27 @@ ISO2-2026-GrupoC2.05-Testing-P3/
 │   └── workflows/
 │       └── maven.yml               # Pipeline de CI (Build y test en Java 21)
 ├── documents/
-│   ├── T2_ESP_2026-27v1.1.pdf      # Enunciado oficial de la práctica
-│   ├── ISO2-2026-GrupoC2.05-Testing-P3.tex # Memoria técnica en LaTeX (Paso 2)
-│   └── Makefile                    # Compilación automatizada de la memoria en PDF
+│   ├── T2_ESP_2026-27v1.1.pdf              # Enunciado oficial de la práctica
+│   ├── ISO2-2026-GrupoC2.05-Testing-P3.tex # Memoria técnica en LaTeX (Pasos 2 y 3)
+│   ├── ISO2-2026-GrupoC2.05-Testing-P3.pdf # Memoria técnica compilada en PDF
+│   ├── modelo_p3.txt                       # Modelo de entrada para PICT
+│   ├── pairwise_p3.tsv                     # Casos Pairwise generados por PICT (336)
+│   ├── test-coverage.png                   # Captura del informe JaCoCo
+│   └── Makefile                            # Compilación automatizada de la memoria en PDF
 ├── src/
 │   ├── main/
 │   │   └── java/
 │   │       └── es/uclm/esi/iso2/irrigation/
-│   │           ├── domain/         # Lógica de recomendación de ciclos de riego
-│   │           ├── exceptions/     # Excepciones de negocio y validación
-│   │           └── ui/             # Interfaz de usuario por línea de comandos (CLI)
+│   │           ├── domain/                 # Lógica de recomendación de ciclos de riego
+│   │           ├── exceptions/             # Excepciones de negocio y validación
+│   │           └── ui/                     # Interfaz de usuario por línea de comandos (CLI)
 │   └── test/
-│       └── java/
-│           └── es/uclm/esi/iso2/irrigation/
-│               └── domain/         # Batería de pruebas unitarias en JUnit 5
+│       ├── java/
+│       │   └── es/uclm/esi/iso2/irrigation/
+│       │       └── domain/
+│       │           └── RecomendadorRiegoTest.java # Batería de 357 pruebas unitarias (JUnit 5)
+│       └── resources/
+│           └── casos_riego.csv             # Casos de prueba parametrizados (@CsvFileSource)
 ├── pom.xml                         # Configuración Maven (Java 21, JUnit 5, JaCoCo, Surefire)
 └── README.md                       # Documentación principal del repositorio
 ```
