@@ -140,13 +140,13 @@
         \centering
         \textbf{Equipo de Trabajo (\codigoGrupo):}\\[0.4cm]
         \begin{tabular}{c}
-            Óscar Aceña Herrera \\
-            Rodrigo Juanes Díaz-Carralero \\
-            Rubén León Castellanos \\
-            Miguel Ángel León Mata \\
-            Gabriel Martín García-Aranda \\
-            Pedro Molero Arenas \\
-            Javier Prieto Jaime \\
+            Óscar Aceña Herrera (\texttt{@oscaracena-alu}) \\
+            Rodrigo Juanes Díaz-Carralero (\texttt{@Rodrigo-Juanes}) \\
+            Rubén León Castellanos (\texttt{@Ruben179}) \\
+            Miguel Ángel León Mata (\texttt{@Miguel-Angel-14}) \\
+            Gabriel Martín García-Aranda (\texttt{@GabrielM67}) \\
+            Pedro Molero Arenas (\texttt{@pedro-molero}) \\
+            Javier Prieto Jaime (\texttt{@JaviP19}) \\
         \end{tabular}
     \end{minipage}
 
@@ -714,5 +714,21 @@ El análisis de \texttt{RecomendadorRiego} condiciona directamente el diseño de
     \caption{Informe de cobertura de código generado por JaCoCo (\texttt{target/site/jacoco/index.html}). Se observa un 100\,\% en el paquete \texttt{domain} y \texttt{exceptions}.}
     \label{fig:jacoco-coverage}
 \end{figure}
+
+\section{Uso de Inteligencia Artificial}
+\label{sec:uso-ia}
+
+Durante la resolución del Problema~3 se emplearon herramientas de Inteligencia Artificial bajo un enfoque supervisado (\textit{Man-in-the-Loop}):
+
+\begin{itemize}[itemsep=2pt]
+    \item \textbf{Modelos y herramientas:} \textbf{Antigravity (Gemini 4 Hydrogen)} en el entorno de desarrollo (Sub-equipo~1) y asistentes \textbf{Claude} y \textbf{ChatGPT} (Sub-equipos~2 y~3). Todos ellos son servicios en la nube, sin ejecución ni cuantización local.
+    \item \textbf{Metodología de trabajo:} Para cada tarea se realizó una validación previa antes de escribir código o documentación, ajustando los criterios con el enunciado y la implementación real; posteriormente la IA asistió en el diseño o codificación y el equipo validó los resultados finales.
+    \item \textbf{Intervención por paso:}
+    \begin{itemize}[itemsep=1pt]
+        \item \textit{Paso 1 (Implementación en Maven):} Asistencia en la lógica de recomendación de riego, excepciones y CLI (Claude / ChatGPT), revisada por el equipo.
+        \item \textit{Paso 2 (Diseño de casos de prueba y memoria):} Asistencia en el análisis de decisiones, cobertura MC/DC, generación del modelo PICT y redacción de la memoria en \LaTeX{} (Antigravity / Gemini 4 Hydrogen), validada línea a línea frente al código fuente.
+        \item \textit{Paso 3 (Tests JUnit y JaCoCo):} Apoyo en la automatización de los 357 casos en JUnit~5, ajuste de literales CSV y verificación de cobertura JaCoCo al 100\,\% en lógica de negocio (Claude / ChatGPT).
+    \end{itemize}
+\end{itemize}
 
 \end{document}
